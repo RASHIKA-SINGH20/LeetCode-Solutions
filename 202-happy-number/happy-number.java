@@ -1,26 +1,28 @@
 class Solution {
     public boolean isHappy(int n) {
-        HashSet<Integer> set = new HashSet<>();
-
-        while(n != 1)
+        int slow = n;
+        int fast = n;
+        while(fast != 1)
         {
-            if(set.contains(n))
+            slow = sq(slow);
+            fast = sq(fast);
+            fast = sq(fast);
+
+            if(slow == fast && slow != 1)
             {
                 return false;
             }
-            set.add(n);
-            int sq = 0;
-
-            while(n > 0)
-            {
-                int digit = n % 10;
-                sq += digit*digit;
-                n/=10;
-            }
-
-            n = sq;
+        } 
+        return true;  
+    }
+    public int sq(int n){
+        int sum = 0;
+        while(n > 0)
+        {
+            int d = n%10;
+            n = n/10;
+            sum = sum + d*d;
         }
-
-        return true;
+        return sum;
     }
 }
